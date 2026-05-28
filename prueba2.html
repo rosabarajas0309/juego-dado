@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prueba 2 - Frecuencia | Simulación de Dado</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fuente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <section class="card">
+
+            <div class="encabezado">
+
+                <div class="icono-principal">🎲</div>
+
+                <h1>Prueba No. 2</h1>
+
+                <p class="descripcion">
+                    Validación de frecuencia para comprobar que las seis caras del dado tengan una distribución uniforme.
+                </p>
+
+            </div>
+
+            <!-- MÓDULO -->
+            <section class="panel">
+
+                <h2>3️⃣ Prueba de Frecuencia</h2>
+
+                <p>
+                    Esta prueba verifica cuántas veces aparece cada cara del dado utilizando los números pseudoaleatorios generados.
+                </p>
+
+            </section>
+
+            <!-- RESULTADO -->
+            <section class="panel">
+
+                <h2>📊 Resultados de Frecuencia</h2>
+
+                <p id="resultadoFrecuencia">
+                    Presiona el botón para realizar la prueba.
+                </p>
+
+                <!-- TABLA -->
+                <div class="tabla-frecuencia">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Cara</th>
+                                <th>Frecuencia</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaFrecuencias">
+
+                            <tr>
+                                <td>1</td>
+                                <td>0</td>
+                            </tr>
+
+                            <tr>
+                                <td>2</td>
+                                <td>0</td>
+                            </tr>
+
+                            <tr>
+                                <td>3</td>
+                                <td>0</td>
+                            </tr>
+
+                            <tr>
+                                <td>4</td>
+                                <td>0</td>
+                            </tr>
+
+                            <tr>
+                                <td>5</td>
+                                <td>0</td>
+                            </tr>
+
+                            <tr>
+                                <td>6</td>
+                                <td>0</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- NÚMEROS -->
+                <div
+                    id="numerosFrecuencia"
+                    class="contenedor-numeros"
+                >
+
+                </div>
+
+            </section>
+
+            <!-- BOTONES -->
+            <div class="botones">
+
+                <button onclick="realizarPruebaFrecuencia()">
+
+                    ▶ Realizar prueba
+
+                </button>
+
+                <button
+                    id="btnJuego"
+                    onclick="window.location.href='juego.html'"
+                    style="display:none;"
+                >
+
+                    🎮 Ir al Juego
+
+                </button>
+
+            </div>
+
+            <!-- EXPLICACIÓN -->
+            <section class="panel">
+
+                <h2>ℹ Explicación</h2>
+
+                <p>
+                    La prueba de frecuencia analiza si cada cara del dado aparece una cantidad similar de veces.
+                    Si la distribución es equilibrada, el sistema acepta los números pseudoaleatorios.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        © 2026 Sistema de Simulación de Lanzamiento de Dado.
+        Todos los derechos reservados.
+
+        <br>
+
+        Desarrollado por Rosa Isela Barajas Mercado.
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

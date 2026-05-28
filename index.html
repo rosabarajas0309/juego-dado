@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prueba 1 - Promedios | Simulación de Dado</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fuente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <section class="card">
+
+            <div class="encabezado">
+                <div class="icono-principal">🎲</div>
+
+                <h1>Prueba No. 1</h1>
+
+                <p class="descripcion">
+                    Prueba de promedios para validar números pseudoaleatorios antes de simular el lanzamiento de un dado.
+                </p>
+            </div>
+
+            <section class="panel">
+                <h2>⚙ Parámetros del Generador</h2>
+
+                <p>
+                    Modifica los valores del generador congruencial lineal para realizar diferentes experimentos.
+                </p>
+
+                <div class="configuracion-generador">
+
+                    <div class="campo">
+                        <label>Semilla</label>
+                        <input type="number" id="semilla" value="17">
+                    </div>
+
+                    <div class="campo">
+                        <label>Valor de a</label>
+                        <input type="number" id="valorA" value="101">
+                    </div>
+
+                    <div class="campo">
+                        <label>Valor de c</label>
+                        <input type="number" id="valorC" value="221">
+                    </div>
+
+                    <div class="campo">
+                        <label>Valor de m</label>
+                        <input type="number" id="valorM" value="1000">
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>1️⃣ Generador Congruencial Lineal</h2>
+
+                <p>
+                    El sistema genera una secuencia de números pseudoaleatorios mediante la fórmula:
+                </p>
+                
+            </section>
+
+            <section class="panel">
+                <h2>2️⃣ Prueba de Promedios</h2>
+
+                <p id="resultadoPrueba">
+                    Presiona el botón para realizar la prueba.
+                </p>
+
+                <div id="numerosGenerados" class="contenedor-numeros"></div>
+            </section>
+
+            <div class="botones">
+
+                <button onclick="realizarPruebaPromedios()">
+                    ▶ Realizar prueba
+                </button>
+
+                <button
+                    id="btnSiguiente"
+                    onclick="window.location.href='prueba2.html'"
+                    style="display:none;"
+                >
+                    ➡ Ir a la Prueba No. 2
+                </button>
+
+            </div>
+
+            <section class="panel">
+                <h2>ℹ Explicación</h2>
+
+                <p>
+                    La prueba de promedios verifica que el promedio de los números generados sea cercano a 0.5,
+                    lo cual indica que los valores se distribuyen de manera uniforme entre 0 y 1.
+                </p>
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 Sistema de Simulación de Lanzamiento de Dado.
+        Todos los derechos reservados.
+        <br>
+        Desarrollado por Rosa Isela Barajas Mercado.
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

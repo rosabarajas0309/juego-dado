@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Juego de Dado | Simulación</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <section class="card">
+
+            <!-- ENCABEZADO -->
+            <div class="encabezado">
+
+                <div class="icono-principal">🎲</div>
+
+                <h1>Juego de Dado</h1>
+
+                <p class="descripcion">
+                    Simulación de apuestas utilizando números pseudoaleatorios y lanzamiento de dado.
+                </p>
+
+            </div>
+
+            <!-- CONFIGURACIÓN INICIAL -->
+            <section
+                class="panel"
+                id="configuracionInicial"
+            >
+
+                <h2>⚙ Configuración del Juego</h2>
+
+                <div class="configuracion configuracion-inicial">
+
+                    <div class="campo">
+
+                        <label>💰 Dinero inicial</label>
+
+                        <input
+                            type="number"
+                            id="dineroInicial"
+                            value="100"
+                        >
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>🏆 Meta</label>
+
+                        <input
+                            type="number"
+                            id="meta"
+                            value="300"
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="botones">
+
+                    <button onclick="iniciarJuego()">
+
+                        ▶ Iniciar juego
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- DADO -->
+            <div class="contenedor-dado">
+
+                <div
+                    class="dado"
+                    id="dado"
+                >
+
+                    <img
+                        id="imagenDado"
+                        src="img/dado1.png"
+                        alt="Dado"
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- CONTROLES DEL JUEGO -->
+            <section
+                class="panel juego-activo"
+                id="controlesJuego"
+                style="display:none;"
+            >
+
+                <h2>🎮 Controles del Juego</h2>
+
+                <div class="configuracion">
+
+                    <div class="campo">
+
+                        <label>💸 Nueva apuesta</label>
+
+                        <input
+                            type="number"
+                            id="apuestaJuego"
+                            value="20"
+                        >
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>🎯 Elegir número</label>
+
+                        <select id="numeroJuego">
+
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="botones-juego">
+
+                    <button
+                        onclick="jugarDado()"
+                        id="btnLanzar"
+                        class="btn-lanzar"
+                    >
+
+                        🎲 Lanzar dado
+
+                    </button>
+
+                    <button
+                        onclick="reiniciarJuego()"
+                        id="btnReiniciar"
+                        class="btn-reiniciar-juego"
+                    >
+
+                        🔄 Reiniciar juego
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- RESULTADO -->
+            <section class="panel">
+
+                <h2>📢 Resultado</h2>
+
+                <p
+                    id="resultado"
+                    class="resultado"
+                >
+
+                    Configura el juego para comenzar.
+
+                </p>
+
+            </section>
+
+            <!-- ESTADÍSTICAS -->
+            <section class="estadisticas">
+
+                <div class="box">
+
+                    <h3>🎮 Jugadas</h3>
+
+                    <span id="jugadas">0</span>
+
+                </div>
+
+                <div class="box">
+
+                    <h3>✅ Victorias</h3>
+
+                    <span id="victorias">0</span>
+
+                </div>
+
+                <div class="box">
+
+                    <h3>❌ Derrotas</h3>
+
+                    <span id="derrotas">0</span>
+
+                </div>
+
+            </section>
+
+            <!-- DATOS -->
+            <section class="datos">
+
+                <h2>📊 Datos del Juego</h2>
+
+                <p>
+                    💰 Dinero actual:
+                    <b>$<span id="dineroActual">0</span></b>
+                </p>
+
+                <p>
+                    🏆 Meta:
+                    <b>$<span id="metaActual">0</span></b>
+                </p>
+
+                <p>
+                    🎯 Apuesta actual:
+                    <b>$<span id="apuestaActual">0</span></b>
+                </p>
+
+                <p>
+                    🎲 Número elegido:
+                    <b><span id="numeroActual">-</span></b>
+                </p>
+
+            </section>
+
+            <!-- EXPERIMENTOS -->
+            <section class="panel">
+
+                <h2>🧪 Experimentos guardados</h2>
+
+                <div id="historialExperimentos">
+
+                    Aún no hay experimentos registrados.
+
+                </div>
+
+                <button
+                    onclick="reiniciarExperimentos()"
+                    class="btn-reiniciar"
+                >
+
+                    🗑 Reiniciar experimentos
+
+                </button>
+
+            </section>
+
+            <!-- CONCLUSIÓN -->
+            <section class="panel">
+
+                <h2>📝 Conclusión</h2>
+
+                <p id="conclusion">
+
+                    La conclusión aparecerá al finalizar el juego.
+
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        © 2026 Sistema de Simulación de Lanzamiento de Dado.
+        Todos los derechos reservados.
+
+        <br>
+
+        Desarrollado por Rosa Isela Barajas Mercado.
+
+    </footer>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+</body>
+</html>
